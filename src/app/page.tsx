@@ -40,7 +40,7 @@ export default function Home() {
       <section className="hero pad-x">
         <h1>Hi, I&apos;m Rahul</h1>
         <p className="hero-sub">
-          AI-first web consultant. I build websites and systems that bring in customers, not just compliments.
+          Websites that load fast, rank well and turn visitors into enquiries, with the automation to follow up for you.
         </p>
 
         <div className="hero-notes">
