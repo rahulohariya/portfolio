@@ -22,7 +22,12 @@ const nextConfig: NextConfig = {
     return [
       { source: "/ielts", destination: "/ielts.html" },
       { source: "/invoice", destination: "/invoice.html" },
+      // The visual editor (TinaCMS) is a static app generated into public/admin at build time
+      { source: "/admin", destination: "/admin/index.html" },
     ];
+  },
+  async headers() {
+    return [{ source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
   },
 };
 
