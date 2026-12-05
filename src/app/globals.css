@@ -109,7 +109,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--ink); }
 }
 .hero .hero-sub {
   font-family: var(--font-hand); font-weight: 700;
-  font-size: clamp(17px, 2vw, 20px); color: rgba(17, 17, 17, 0.55); margin: 0;
+  font-size: clamp(17px, 2vw, 20px); color: rgba(17, 17, 17, 0.55); margin: 0 auto; max-width: 30em; text-wrap: balance;
 }
 
 .hero-notes {
