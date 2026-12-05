@@ -4,11 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { WHATSAPP_URL } from "@/lib/site";
-import { AboutIcon, BlogIcon, HomeIcon, MailIcon, ProjectsIcon } from "./NavIcons";
+import { AboutIcon, BlogIcon, HomeIcon, MailIcon, ProjectsIcon, ServicesIcon } from "./NavIcons";
 import { NAV_ITEMS, isActive, type NavIconName } from "./nav-items";
 
 const ICONS: Record<NavIconName, (p: { size?: number }) => React.JSX.Element> = {
   home: HomeIcon,
+  services: ServicesIcon,
   projects: ProjectsIcon,
   blog: BlogIcon,
   about: AboutIcon,

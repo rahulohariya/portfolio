@@ -3,7 +3,7 @@ import { getAllPosts } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/about", "/projects", "/blog"].map((p) => ({
+  const pages = ["", "/services", "/about", "/projects", "/blog"].map((p) => ({
     url: `${SITE_URL}${p || "/"}`,
     changeFrequency: "monthly" as const,
     priority: p === "" ? 1 : 0.8,

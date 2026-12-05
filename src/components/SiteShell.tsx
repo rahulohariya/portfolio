@@ -18,7 +18,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <link rel="stylesheet" href={FONTS} precedence="default" />
       <noscript>
-        <style>{`.project-card,.service-slide{opacity:1!important;transform:none!important}`}</style>
+        <style>{`.project-card,.service-slide,.svc-row{opacity:1!important;transform:none!important}`}</style>
       </noscript>
 
       <a className="skip-link" href="#main">

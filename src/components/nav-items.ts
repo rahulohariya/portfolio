@@ -1,5 +1,6 @@
 export const NAV_ITEMS = [
   { href: "/", label: "Home", icon: "home" },
+  { href: "/services", label: "Services", icon: "services" },
   { href: "/projects", label: "Projects", icon: "projects" },
   { href: "/blog", label: "Blog", icon: "blog" },
   { href: "/about", label: "About", icon: "about" },

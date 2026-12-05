@@ -1,8 +1,30 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { services } from "@/data/services";
 import { SectionHeading } from "./SectionHeading";
+import { FIGURES } from "./ServiceFigures";
+
+const FIG_BY_TAG = {
+  DESIGN: FIGURES.design,
+  BUILD: FIGURES.build,
+  AUTOMATE: FIGURES.automate,
+  RETAINER: FIGURES.care,
+  GROWTH: FIGURES.growth,
+  PREMIUM: FIGURES.software,
+} as const;
+
+/** The animated illustration on the front of a card, tinted with that service's colour. */
+function ServiceArt({ tag, bg }: { tag: string; bg: string }) {
+  const Fig = FIG_BY_TAG[tag as keyof typeof FIG_BY_TAG];
+  if (!Fig) return null;
+  return (
+    <div className="service-art" style={{ ["--tint" as string]: bg }} aria-hidden="true">
+      <Fig />
+    </div>
+  );
+}
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -48,6 +70,7 @@ function ServiceSlide({ service, side }: { service: (typeof services)[number]; s
     >
       <div className="service-card-inner">
         <div className="service-face service-face--front hd-border">
+          <ServiceArt tag={service.tag} bg={service.bg} />
           <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 8 }}>
             <ServiceIcon html={service.icon} />
             <span className="service-tag">{service.tag}</span>
@@ -100,7 +123,7 @@ export function ServicesSection() {
           return (
             <div
               key={s.title}
-              className={`service-card${flipped ? " flipped" : ""}`}
+              className={`service-card${s.colSpan === 2 ? " service-card--wide" : ""}${flipped ? " flipped" : ""}`}
               style={{ gridColumn: `span ${s.colSpan}`, gridRow: `span ${s.rowSpan}` }}
               tabIndex={0}
               onMouseEnter={() => hasFinePointer() && setHovered(i)}
@@ -118,6 +141,7 @@ export function ServicesSection() {
             >
               <div className="service-card-inner">
                 <div className="service-face service-face--front hd-border">
+                  <ServiceArt tag={s.tag} bg={s.bg} />
                   <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 8 }}>
                     <ServiceIcon html={s.icon} />
                     <span className="service-tag">{s.tag}</span>
@@ -139,6 +163,9 @@ export function ServicesSection() {
         {services.map((s, i) => (
           <ServiceSlide key={s.title} service={s} side={i % 2 === 0 ? "left" : "right"} />
         ))}
+      </div>
+      <div className="view-all" style={{ marginTop: 36 }}>
+        <Link href="/services">→ See every service in detail</Link>
       </div>
     </section>
   );
