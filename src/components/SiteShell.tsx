@@ -1,6 +1,6 @@
-import { DockNav } from "./DockNav";
 import { Footer } from "./Footer";
 import { HamburgerNav } from "./HamburgerNav";
+import { SiteHeader } from "./SiteHeader";
 
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Solway:wght@400;700&family=Poppins:wght@400;500;600;700&family=Gaegu:wght@400;700&family=Caveat:wght@500;600;700&display=swap";
@@ -24,12 +24,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <SiteHeader />
       <main id="main">
         {children}
         <Footer />
       </main>
       <HamburgerNav />
-      <DockNav />
     </>
   );
 }
