@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { DockNav } from "@/components/DockNav";
 import { Footer } from "@/components/Footer";
 import { HamburgerNav } from "@/components/HamburgerNav";
+import { SiteHeader } from "@/components/SiteHeader";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -30,12 +30,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main">
           Skip to content
         </a>
+        <SiteHeader />
         <main id="main">
           {children}
           <Footer />
         </main>
         <HamburgerNav />
-        <DockNav />
       </body>
     </html>
   );
