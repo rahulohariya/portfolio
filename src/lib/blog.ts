@@ -26,6 +26,8 @@ const showDrafts = () =>
   process.env.NODE_ENV === "development" || process.env.SHOW_DRAFTS === "true";
 
 const toISODate = (v: unknown, file: string, field: string): string => {
+  // "2026-12-31" or "2026-12-31T00:00:00.000Z" (as written by the editor): keep the day exactly as written
+  if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v)) return v.slice(0, 10);
   const d = v instanceof Date ? v : new Date(String(v));
   if (Number.isNaN(d.getTime())) {
     throw new Error(`[blog] "${file}": "${field}" must be a valid date like 2026-12-31 (got: ${String(v)})`);

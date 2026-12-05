@@ -39,6 +39,42 @@ Required fields: `title`, `description`, `date`. Files starting with `_` are ign
 
 Add your own MDX components in `src/components/Mdx.tsx`.
 
+## Visual editor (TinaCMS) at /admin
+
+Write and publish posts in the browser instead of editing files. It is a visual layer on top of the same
+`content/blog/*.mdx` files: **saving in the editor commits to GitHub, and Vercel redeploys**. The site never depends on
+it, so if the editor is off or not configured, the site and the file-based workflow above keep working unchanged.
+
+### One-time setup (about 10 minutes)
+
+1. Sign in at <https://app.tina.io> with GitHub and **create a project** for the `rahulohariya/portfolio` repo,
+   branch `main` (the free plan is enough for one editor).
+2. In the project settings, add `https://www.rahulohariya.com` to the **allowed site URLs**.
+3. Copy the project's **Client ID**, then create a **token** (Tokens tab).
+4. In Vercel → this project → *Settings → Environment Variables*, add (Production **and** Preview):
+   - `NEXT_PUBLIC_TINA_CLIENT_ID` = the Client ID
+   - `TINA_TOKEN` = the token
+5. Redeploy. Open **https://www.rahulohariya.com/admin** and log in.
+
+Without those two variables the build simply skips the editor (`scripts/build.mjs`) and nothing else changes.
+
+### Using it
+
+*Blog posts → Create new*: fill in title, description, date, optional cover image and tags, write the post, then turn
+**Draft off** and save. New posts start as drafts so nothing goes live by accident. The post is live about a minute
+after saving. Images you upload are stored in `public/images/blog/`. The **Callout box** block is available in the editor.
+
+### Trying it locally (no account needed)
+
+```bash
+npm run dev:cms     # http://localhost:3000/admin/index.html — edits write straight to content/blog/*.mdx
+```
+
+### Notes
+
+- If you add a field or a component to `tina/config.ts`, run `npx tinacms build` once and commit the updated `tina/tina-lock.json`.
+- `/admin` is marked `noindex`; the editor's own login protects it.
+
 ## Edit other content
 
 | What | File |
