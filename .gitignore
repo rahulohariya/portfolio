@@ -1,7 +1,19 @@
-.image-slots.state.json
-.thumbnail
+# dependencies
+node_modules/
 
-# Local system/editor files
+# next.js
+.next/
+out/
+next-env.d.ts
+
+# misc
 .DS_Store
 Thumbs.db
 .vscode/
+*.tsbuildinfo
+.env*.local
+.vercel
+
+# design-tool state (kept out of git)
+.image-slots.state.json
+.thumbnail

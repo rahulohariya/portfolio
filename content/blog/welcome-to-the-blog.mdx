@@ -1,0 +1,52 @@
+---
+title: "Welcome to the blog"
+description: "A sample post showing how writing on this site works — frontmatter, Markdown, code, and custom MDX components."
+date: 2026-12-05
+tags: ["Meta", "Next.js"]
+draft: true
+---
+
+This is a **sample post**. It is marked `draft: true`, so it only shows up while you run the site locally with `npm run dev` — it is *not* published on the live site.
+
+## How posts work
+
+Every post is a single `.mdx` file inside `content/blog/`. The file name becomes the URL:
+
+`content/blog/welcome-to-the-blog.mdx` → `/blog/welcome-to-the-blog`
+
+At the top of each file is a small block called *frontmatter*:
+
+```yaml
+---
+title: "My post title"
+description: "One or two sentences — used on the blog page and in Google / WhatsApp previews."
+date: 2026-12-31
+tags: ["Webflow", "SEO"]
+cover: "/images/blog/my-cover.jpg"   # optional
+coverAlt: "Describe the image"        # optional
+draft: false                          # true = hidden on the live site
+---
+```
+
+## Everything Markdown gives you
+
+- Lists, **bold**, *italic*, and [links](https://www.rahulohariya.com)
+- Images, tables, quotes, and code blocks
+
+> Good writing is rewriting.
+
+| Feature | Supported |
+| --- | --- |
+| Tables | Yes |
+| Code | Yes |
+| Custom components | Yes |
+
+<Callout emoji="🚀">
+  This box is a React component used inside Markdown — that's the "X" in MDX. Add your own in `src/components/Mdx.tsx`.
+</Callout>
+
+## Publishing
+
+1. Write or edit a `.mdx` file in `content/blog/`.
+2. Set `draft: false`.
+3. Commit and push — Vercel rebuilds the site and the post is live.
