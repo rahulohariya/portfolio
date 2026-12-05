@@ -23,7 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
         <noscript>
-          <style>{`.project-card,.service-slide{opacity:1!important;transform:none!important}`}</style>
+          <style>{`.project-card,.service-slide,.svc-row{opacity:1!important;transform:none!important}`}</style>
         </noscript>
       </head>
       <body>

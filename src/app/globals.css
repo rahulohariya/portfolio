@@ -432,6 +432,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--ink); }
 .menu-row:nth-child(3) { animation-delay: 140ms; }
 .menu-row:nth-child(4) { animation-delay: 210ms; }
 .menu-row:nth-child(5) { animation-delay: 280ms; }
+.menu-row:nth-child(6) { animation-delay: 350ms; }
 .menu-label { font-family: var(--font-head); font-weight: 600; font-size: 22px; color: rgba(17, 17, 17, 0.55); white-space: nowrap; }
 .menu-row.active .menu-label { font-weight: 700; color: var(--ink); }
 .menu-icon {

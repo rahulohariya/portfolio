@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { services } from "@/data/services";
 import { SectionHeading } from "./SectionHeading";
@@ -139,6 +140,9 @@ export function ServicesSection() {
         {services.map((s, i) => (
           <ServiceSlide key={s.title} service={s} side={i % 2 === 0 ? "left" : "right"} />
         ))}
+      </div>
+      <div className="view-all" style={{ marginTop: 36 }}>
+        <Link href="/services">→ See every service in detail</Link>
       </div>
     </section>
   );

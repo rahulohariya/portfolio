@@ -36,3 +36,12 @@ export const MailIcon = ({ size = 19 }: P) => (
     <path d="M3 7L12 13L21 7" stroke="#111" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
+
+export const ServicesIcon = ({ size = 19 }: P) => (
+  <svg width={size} height={size} {...common}>
+    <rect x="4" y="4" width="7" height="7" rx="1.5" stroke="#111" strokeWidth="2" />
+    <rect x="13" y="4" width="7" height="7" rx="1.5" stroke="#111" strokeWidth="2" />
+    <rect x="4" y="13" width="7" height="7" rx="1.5" stroke="#111" strokeWidth="2" />
+    <rect x="13" y="13" width="7" height="7" rx="1.5" stroke="#111" strokeWidth="2" />
+  </svg>
+);
