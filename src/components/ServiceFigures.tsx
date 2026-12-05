@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import "./figures.css";
 
 /**
  * Animated line illustrations for the Services page. Pure SVG + CSS (see app/services/services.css) —
@@ -12,7 +13,7 @@ const d = (s: number): CSSProperties => ({ animationDelay: `${s}s` });
 export function DesignFigure() {
   const curve = "M104 214 C150 140 220 250 304 126";
   return (
-    <svg viewBox="0 0 400 300" role="img" aria-label="Animation: a pen draws a curve on a design artboard">
+    <svg className="fig" viewBox="0 0 400 300" role="img" aria-label="Animation: a pen draws a curve on a design artboard">
       <text className="f-mono" x="72" y="40">ARTBOARD · 01</text>
       <rect className="f-paper" x="70" y="48" width="260" height="190" rx="6" />
 
@@ -49,7 +50,7 @@ export function BuildFigure() {
     { y: 164, w: 128 },
   ];
   return (
-    <svg viewBox="0 0 400 300" role="img" aria-label="Animation: code is written in a browser window and then deployed">
+    <svg className="fig" viewBox="0 0 400 300" role="img" aria-label="Animation: code is written in a browser window and then deployed">
       <rect className="f-paper" x="52" y="44" width="296" height="176" rx="8" />
       <path className="f-line" d="M52 72 H348" opacity=".35" />
       {[["#ffc9c9", 70], ["#fbf29e", 85], ["#b7f2b0", 100]].map(([fill, cx]) => (
@@ -93,7 +94,7 @@ export function AutomateFigure() {
     return { r, strokeWidth: w, strokeDasharray: `${dash} ${dash}` };
   };
   return (
-    <svg viewBox="0 0 400 300" role="img" aria-label="Animation: a form submission flows through a gear into a CRM update">
+    <svg className="fig" viewBox="0 0 400 300" role="img" aria-label="Animation: a form submission flows through a gear into a CRM update">
       <circle className="f-paper" cx="70" cy="150" r="28" />
       <path className="f3-bolt" d="M74 133 L60 155 H70 L66 169 L82 146 H72 Z" />
       <text className="f-hand" x="70" y="198" textAnchor="middle">when: form sent</text>
@@ -142,7 +143,7 @@ export function GrowthFigure() {
     { x: 286, h: 148, hot: true },
   ];
   return (
-    <svg viewBox="0 0 400 300" role="img" aria-label="Animation: a bar chart grows and a trend line climbs to +48%">
+    <svg className="fig" viewBox="0 0 400 300" role="img" aria-label="Animation: a bar chart grows and a trend line climbs to +48%">
       <path className="f-line" d="M62 38 V240 H352" />
       {bars.map((b, i) => (
         <rect
@@ -178,7 +179,7 @@ export function SoftwareFigure() {
     { y: 164, t: "▲ live · studio.dev", live: true },
   ];
   return (
-    <svg viewBox="0 0 400 300" role="img" aria-label="Animation: a terminal builds and deploys software while toggle switches flip">
+    <svg className="fig" viewBox="0 0 400 300" role="img" aria-label="Animation: a terminal builds and deploys software while toggle switches flip">
       <rect className="f-paper" x="50" y="44" width="300" height="178" rx="8" />
       <path className="f-line" d="M50 70 H350 M122 70 V222" opacity=".35" />
       {[["#ffc9c9", 68], ["#fbf29e", 83], ["#b7f2b0", 98]].map(([fill, cx]) => (
@@ -214,7 +215,7 @@ export function CareFigure() {
     "M200 54 C232 68 262 72 288 70 C292 142 270 204 200 240 C130 204 108 142 112 70 C138 72 168 68 200 54 Z";
   const ecg = "M124 152 H162 L174 124 L188 184 L202 138 L212 152 H276";
   return (
-    <svg viewBox="0 0 400 300" role="img" aria-label="Animation: a shield with a heartbeat line, a checklist being ticked and a 99.98% uptime badge">
+    <svg className="fig" viewBox="0 0 400 300" role="img" aria-label="Animation: a shield with a heartbeat line, a checklist being ticked and a 99.98% uptime badge">
       <circle className="f6-ripple" cx="200" cy="148" r="62" />
       <circle className="f6-ripple" cx="200" cy="148" r="62" style={d(1.4)} />
       <path className="f6-shield" d={shield} />
