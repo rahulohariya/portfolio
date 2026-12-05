@@ -1,0 +1,151 @@
+<div class="shell">
+
+<!-- ═══ FORM ═══ -->
+<div class="fp">
+  <h1>Invoice Generator</h1>
+  <div class="tgl">Rahul Ohariya · Freelance</div>
+
+  <div class="sec">Invoice Type</div>
+  <div class="tt">
+    <button class="tb on" id="b2" onclick="setT(2)">Type 2 — Fixed</button>
+    <button class="tb" id="b1" onclick="setT(1)">Type 1 — Hourly</button>
+  </div>
+
+  <div class="sec">Invoice Details</div>
+  <div class="r2">
+    <div class="fld"><label>Invoice #</label><input id="iNum" value="INV1011"/></div>
+    <div class="fld"><label>Date</label><input type="date" id="iDate"/></div>
+  </div>
+  <div class="fld"><label>Currency</label>
+    <select id="cur">
+      <option value="₹">₹ INR</option><option value="$">$ USD</option>
+      <option value="A$">A$ AUD</option><option value="€">€ EUR</option><option value="£">£ GBP</option>
+    </select>
+  </div>
+
+  <div class="sec">Your Logo</div>
+  <div class="la" id="laEl">
+    <input type="file" id="logoIn" accept="image/*" onchange="handleLogo(event)"/>
+    <p>Click to upload &nbsp;·&nbsp; <span>PNG / JPG / SVG</span></p>
+  </div>
+  <div class="lp" id="lpEl">
+    <img id="lThumb" src="" alt="Logo"/>
+    <span>Logo ready</span>
+    <button class="lr" onclick="rmLogo()">×</button>
+  </div>
+
+  <div class="sec">From (You)</div>
+  <div class="fld"><label>Name</label><input id="fName" value="Rahul Ohariya"/></div>
+  <div class="fld"><label>Role / Title</label><input id="fRole" value="WordPress & Webflow Developer | Consultant"/></div>
+  <div class="fld"><label>Email</label><input id="fEmail" value="hi@rahulohariya.com"/></div>
+  <div class="fld"><label>Phone</label><input id="fPhone" value="+91 6261559267"/></div>
+  <div class="fld"><label>Website</label><input id="fWeb" value="rahulohariya.com"/></div>
+
+  <div class="sec">Billed To</div>
+  <div class="fld"><label>Client Name</label><input id="tName" value="John Duo"/></div>
+  <div class="fld"><label>Company</label><input id="tCo" value="Company Pvt. Ltd."/></div>
+  <div class="fld"><label>Email</label><input id="tEmail" value="company@email.com"/></div>
+  <div class="fld"><label>Phone</label><input id="tPhone" value="+(91) XXXXXXXXXX"/></div>
+
+  <div class="sec">Line Items</div>
+  <div id="liWrap"></div>
+  <button class="add-btn" onclick="addItem()">+ Add Row</button>
+  <div id="colWrap" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;"></div>
+
+  <div class="sec">Header & Footer</div>
+  <div class="fld"><label>Header Tagline</label><input id="hdTagline" value="WordPress & Webflow Developer | Consultant" placeholder="Short descriptor shown in header"/></div>
+  <div class="fld"><label>Invoice Title</label><input id="invTitle" value="Invoice" placeholder="Invoice"/></div>
+  <div class="fld"><label>Footer Left</label><input id="ftLeft" value="rahulohariya.com" placeholder="Website or info"/></div>
+  <div class="fld"><label>Footer Right</label><input id="ftRight" value="Thank you for your business" placeholder="Thank you message"/></div>
+
+  <div class="sec">Payment Details</div>
+  <div class="fld"><label>Account Holder Name</label><input id="pH" value="Rahul Ohariya"/></div>
+  <div class="fld"><label>Bank Name</label><input id="pB" value="ICICI Bank"/></div>
+  <div class="fld"><label>Bank Account Number</label><input id="pA" value="" placeholder="Saved in this browser only"/></div>
+  <div class="fld"><label>IFSC Code</label><input id="pI" value="" placeholder="Saved in this browser only"/></div>
+  <div class="fld"><label>UPI</label><input id="pU" value="" placeholder="Saved in this browser only"/></div>
+
+  <div class="sec">Notes (optional)</div>
+  <div class="fld"><textarea id="notes" rows="3" placeholder="Any additional notes…"></textarea></div>
+
+  <div class="sec">Payment</div>
+  <div class="fld"><label>Amount Paid</label><input type="number" id="amtPaid" value="0" min="0" /></div>
+
+  <button class="pbtn" onclick="doPrint()">🖨 Print / Save as PDF</button>
+</div>
+
+<!-- ═══ PREVIEW ═══ -->
+<div class="pv">
+  <div class="pv-lbl">Live Preview</div>
+  <div class="inv" id="invCard">
+
+    <!-- header -->
+    <div class="inv-hd">
+      <div class="inv-hd-top">
+        <div>
+          <img class="inv-logo" id="pLogo" src="" alt=""/>
+          <div class="inv-sender-meta" id="pMeta"></div>
+        </div>
+        <div class="inv-right">
+          <div class="inv-word" id="pInvWord">Invoice</div>
+          <div class="inv-num" id="pNum">INV1011</div>
+          <div class="inv-dt" id="pDt"></div>
+        </div>
+      </div>
+    </div>
+    <div class="inv-rule"></div>
+
+    <div class="inv-body">
+
+      <!-- From (L) | Billed To (R) -->
+      <div class="inv-parties">
+        <div>
+          <div class="party-lbl">From</div>
+          <div class="party-name" id="pFN"></div>
+          <div class="party-detail" id="pFD"></div>
+        </div>
+        <div>
+          <div class="party-lbl">Billed To</div>
+          <div class="party-name" id="pTN"></div>
+          <div class="party-detail" id="pTD"></div>
+        </div>
+      </div>
+
+      <!-- line items table -->
+      <table class="inv-tbl">
+        <thead id="pTH"></thead>
+        <tbody id="pTB"></tbody>
+      </table>
+
+      <!-- totals right-aligned -->
+      <div class="inv-totals">
+        <table class="inv-ttable">
+          <tr><td>Subtotal</td><td id="pSub"></td></tr>
+          <tr><td>Tax (GST)</td><td>Not Applicable</td></tr>
+          <tr class="grand"><td>Total</td><td id="pTot"></td></tr>
+          <tr class="paid-row"><td>Amount Paid</td><td id="pAmtPaid"></td></tr>
+          <tr class="balance-row"><td>Balance Due</td><td id="pBalance"></td></tr>
+        </table>
+      </div>
+
+      <!-- payment details -->
+      <div class="inv-pay-block" id="pPayBlock">
+        <div class="inv-pay-title">Payment Details</div>
+        <div class="inv-pay-rows" id="pPay"></div>
+      </div>
+
+      <!-- notes -->
+      <div class="inv-notes" id="pNoteBox">
+        <div class="nl">Notes</div>
+        <div class="nt" id="pNoteT"></div>
+      </div>
+
+    </div><!-- /inv-body -->
+
+    <div class="inv-ft">
+      <span class="inv-ft-l" id="pFtL">rahulohariya.com</span>
+      <span class="inv-ft-r" id="pFtR">Thank you for your business</span>
+    </div>
+  </div><!-- /inv -->
+</div>
+</div>

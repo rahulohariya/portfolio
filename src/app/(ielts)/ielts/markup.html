@@ -1,0 +1,168 @@
+<!-- Top Bar -->
+<div id="topbar">
+  <div class="brand">IELTS Writing Practice <span>Academic Module</span></div>
+  <div id="timer-block">
+    <div id="timer-display">20:00</div>
+    <button class="timer-btn" id="btn-start">▶ Start</button>
+    <button class="timer-btn" id="btn-pause" style="display:none">⏸ Pause</button>
+    <button class="timer-btn" id="btn-reset">↺ Reset</button>
+  </div>
+  <div id="topbar-right">
+    <button id="download-btn" title="Download essay">⬇ Save Essay</button>
+    <button id="fullscreen-btn" title="Toggle fullscreen">⛶ Fullscreen</button>
+  </div>
+</div>
+
+<!-- Task Tabs -->
+<div id="task-tabs">
+  <button class="task-tab active" data-task="1">Academic Task 1 <span class="badge">20 min · 150 words</span></button>
+  <button class="task-tab" data-task="2">Academic Task 2 <span class="badge">40 min · 250 words</span></button>
+</div>
+
+<!-- Main -->
+<div id="main">
+
+  <!-- Left Panel -->
+  <div id="left-panel">
+    <div id="left-panel-header">
+      <span id="lph-label">Question — Academic Task 1</span>
+      <div class="zoom-btns" id="zoom-btns" style="display:none">
+        <button class="zoom-btn" id="zoom-in"  title="Zoom in">+</button>
+        <button class="zoom-btn" id="zoom-out" title="Zoom out">−</button>
+        <button class="zoom-btn" id="zoom-reset" title="Reset zoom" style="width:auto;padding:0 6px;font-size:11px;">100%</button>
+      </div>
+    </div>
+    <div id="left-scroll">
+
+      <!-- Task 1 Panel -->
+      <div id="t1-panel">
+        <div id="t1-instructions">
+          <strong>Academic Writing Task 1</strong>
+          <div class="task-meta">You should spend about 20 minutes on this task. Write at least <strong>150 words</strong>.</div>
+        </div>
+
+        <div id="t1-prompt">The chart below shows the number of trips made by children in one country in 1990 and 2010 to travel to and from school using different modes of transport.</div>
+        <div id="t1-sub-prompt">Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</div>
+
+        <div id="image-container">
+          <div id="upload-overlay">
+            <div class="upload-icon">📊</div>
+            <p>Click to upload your chart, graph, map or diagram</p>
+            <p class="upload-hint">PNG · JPG · WEBP · or drag & drop</p>
+          </div>
+          <img id="uploaded-img" src="" alt="Task 1 Chart" style="display:none;" />
+        </div>
+        <div id="image-actions" style="display:none">
+          <button class="img-action-btn" id="replace-img-btn">↺ Replace</button>
+          <button class="img-action-btn" id="remove-img-btn">✕ Remove</button>
+        </div>
+        <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp" />
+
+        <div class="sep"></div>
+        <div id="t1-custom-section">
+          <label for="t1-custom-prompt">Custom question prompt (optional)</label>
+          <textarea id="t1-custom-prompt" placeholder="Paste or type your own Task 1 question here…" spellcheck="false"></textarea>
+          <button class="use-custom-btn" id="use-t1-prompt">Apply Prompt</button>
+        </div>
+      </div>
+
+      <!-- Task 2 Panel -->
+      <div id="t2-panel">
+        <div id="t2-instructions">
+          <strong>Academic Writing Task 2</strong>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">You should spend about 40 minutes on this task. Write at least <strong>250 words</strong>.</div>
+        </div>
+
+        <!-- Formatted question display — always visible -->
+        <div id="t2-display-box">
+          <div class="t2d-empty" id="t2-empty-msg">No question set yet — paste your question below and click Apply.</div>
+          <div id="t2-display-content" style="display:none">
+            <div class="t2d-label">Write about the following topic:</div>
+            <div class="t2d-topic" id="t2d-topic"></div>
+            <div class="t2d-instruction" id="t2d-instr"></div>
+          </div>
+        </div>
+
+        <!-- Always-visible paste & apply area -->
+        <div id="t2-paste-area">
+          <div id="t2-paste-area-header">Task 2 question prompt</div>
+          <label for="t2-paste-textarea" style="display:block;padding:10px 12px 4px;font-size:12px;font-weight:700;color:var(--text-muted);">Paste or type your Task 2 question below</label>
+          <textarea
+            id="t2-paste-textarea"
+            placeholder="Paste your Task 2 question here…&#10;&#10;Example:&#10;The average standard of people's health is likely to be lower in the future than it is now. To what extent do you agree or disagree?&#10;&#10;Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+            spellcheck="false"
+            autocorrect="off"
+            autocomplete="off"
+          ></textarea>
+          <div id="t2-paste-footer">
+            <button id="t2-apply-btn">✔ Apply Prompt</button>
+            <button id="t2-clear-btn2">✕ Clear</button>
+            <span id="t2-paste-hint">Tip: paste the Task 2 question and then click Apply Prompt to set it.</span>
+          </div>
+        </div>
+
+        <!-- Sample questions -->
+        <div id="t2-samples-section">
+          <div class="samples-label">Sample Questions — click to load</div>
+          <div class="sample-q" data-qi="0">Some people believe that technology has made people less creative. Others disagree. Discuss both views and give your own opinion.</div>
+          <div class="sample-q" data-qi="1">In many countries, the gap between the rich and the poor is increasing. What are the causes of this problem, and what measures can be taken to reduce it?</div>
+          <div class="sample-q" data-qi="2">Some people think that it is more important to spend money on roads and motorways than on public transport. To what extent do you agree or disagree?</div>
+          <div class="sample-q" data-qi="3">The world is experiencing a dramatic increase in population. This is causing problems not only for poor, undeveloped countries but also for industrialised and developing nations. Discuss some possible solutions to this problem.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Right Panel -->
+  <div id="right-panel">
+    <div id="right-panel-header">
+      <span>Answer Sheet</span>
+      <div class="rph-right">
+        <span id="autosave-indicator">✓ Saved</span>
+        <span id="typing-speed" style="font-size:11px;color:var(--text-muted);"></span>
+      </div>
+    </div>
+    <div id="writing-wrapper">
+      <textarea
+        id="writing-area"
+        placeholder="Begin writing here…"
+        spellcheck="false"
+        autocorrect="off"
+        autocomplete="off"
+        autocapitalize="off"
+        data-gramm="false"
+        data-gramm_editor="false"
+        data-enable-grammarly="false"
+      ></textarea>
+    </div>
+    <div id="stats-bar">
+      <div class="stat-item">
+        <span class="stat-label">Words</span>
+        <span class="stat-value" id="word-count">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Chars</span>
+        <span class="stat-value muted" id="char-count">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Paragraphs</span>
+        <span class="stat-value muted" id="para-count">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Target</span>
+        <span class="stat-value" id="target-info">150 words</span>
+      </div>
+      <div id="progress-section">
+        <div id="progress-bar-track">
+          <div id="progress-bar-fill" style="width:0%"></div>
+        </div>
+        <span id="progress-label">0 / 150</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>

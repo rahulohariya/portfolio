@@ -27,7 +27,8 @@ export function buildMetadata(o: Options): Metadata {
     title: o.title,
     description: o.description,
     robots: { index: true, follow: true },
-    alternates: { canonical: o.path },
+    // RSS discovery lives here (not in the layout) because page-level `alternates` replace the layout's
+    alternates: { canonical: o.path, types: { "application/rss+xml": "/blog/rss.xml" } },
     openGraph: {
       type: o.type ?? "website",
       title: ogTitle,
