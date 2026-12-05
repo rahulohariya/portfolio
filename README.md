@@ -56,15 +56,29 @@ Add your own MDX components in `src/components/Mdx.tsx`.
 
 ```
 content/blog/        MDX posts
-public/              static files (images, resume.pdf, standalone tools ielts.html / invoice.html)
-src/app/             routes: /, /about, /projects, /blog, /blog/[slug], sitemap, robots, RSS
+public/              static files (images, resume.pdf) and public/tools/*.js (scripts of the standalone tools)
+src/app/(site)/      the portfolio: /, /about, /projects, /blog, /blog/[slug], RSS, 404
+src/app/(ielts)/     standalone tool: /ielts   (own root layout + CSS)
+src/app/(invoice)/   standalone tool: /invoice (own root layout + CSS, noindex)
+src/app/             sitemap + robots
 src/components/      UI (ServicesSection, ProjectCard, nav, …)
 src/data/            editable content (see table above)
 src/lib/             blog loader, SEO helper, site constants
-next.config.ts       redirects (old URLs) + clean URLs for /ielts and /invoice
+next.config.ts       redirects (old URLs)
 vercel.json          tells Vercel this is a Next.js project
 ```
 
 ## Deploy
 
 Pushing to the production branch deploys on Vercel (framework is set in `vercel.json`). Other branches get a preview URL.
+
+## Standalone tools (/ielts, /invoice)
+
+These are full-screen apps with their own look, so each has its **own root layout** (route groups `(ielts)`,
+`(invoice)`): their CSS never mixes with the portfolio's, and moving between a tool and the portfolio is a full
+page load. Each tool = `markup.html` + `*.css` in its folder and a plain script in `public/tools/`.
+
+- **Invoice payment details are not in the source.** Account number, IFSC and UPI start empty and are remembered
+  in your browser (localStorage key `invoice_payment`) after you type them once. `/invoice` is `noindex`.
+- IELTS keeps using the localStorage key `ielts_state`.
+- Don't add `<Link>`s to or from the tools; use plain `<a>` tags.

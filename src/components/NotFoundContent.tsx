@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function NotFound() {
+export function NotFoundContent() {
   return (
     <section className="page-header pad-x" style={{ paddingTop: 180, minHeight: "70vh" }}>
       <div className="section-heading">

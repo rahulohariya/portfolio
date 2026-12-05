@@ -17,13 +17,6 @@ const nextConfig: NextConfig = {
       { source: "/invoice.html", destination: "/invoice", permanent: true },
     ];
   },
-  async rewrites() {
-    // Standalone tools that live as static HTML in /public, served on clean URLs
-    return [
-      { source: "/ielts", destination: "/ielts.html" },
-      { source: "/invoice", destination: "/invoice.html" },
-    ];
-  },
 };
 
 export default nextConfig;
