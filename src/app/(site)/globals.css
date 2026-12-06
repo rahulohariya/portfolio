@@ -385,15 +385,21 @@ input:focus, textarea:focus { outline: none; border-color: var(--ink); }
 }
 
 /* ============ Site header (desktop) ============ */
-/* Transparent bar at the top of the page: name left, links right. It scrolls away with the page (absolute,
-   not fixed) so it never overlaps content; on mobile the hamburger button stays pinned. To keep it stuck to the
-   top instead, change `absolute` to `fixed`. */
+/* Sticky bar: transparent at the top of the page, turns into a frosted bar once you scroll (class set in SiteHeader).
+   Name left, links right on desktop; on mobile the name stays and the hamburger button is pinned. */
 .site-header {
-  position: absolute; top: 0; left: 0; right: 0; z-index: 50;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   height: 76px; padding: 0 40px;
   display: flex; align-items: center; justify-content: space-between;
-  background: transparent;
+  background: transparent; border-bottom: 1px solid transparent;
   color: var(--ink);
+  transition: background-color 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease, height 0.25s ease;
+}
+.site-header.scrolled {
+  height: 64px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-bottom-color: rgba(17, 17, 17, 0.08);
 }
 .site-header a, .site-header a:hover { color: var(--ink); }
 .site-header-brand {
@@ -536,6 +542,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--ink); }
   .hero-note { margin-top: 0; margin-right: -10px; }
   .project-text { padding: 24px 24px 28px; }
   .site-header { height: 92px; padding: 0 26px; }
+  .site-header.scrolled { height: 80px; }
   .site-header-brand { font-size: 19px; }
   .site-header-nav { display: none; }
   .hamburger-nav { display: block; }

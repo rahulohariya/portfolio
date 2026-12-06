@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { WHATSAPP_URL } from "@/lib/site";
 import { MagneticLink } from "./MagneticLink";
 import { NAV_ITEMS, isActive } from "./nav-items";
@@ -9,11 +10,18 @@ import { NAV_ITEMS, isActive } from "./nav-items";
 // "Rahul O." links home, so Home itself isn't repeated in the list
 const LINKS = NAV_ITEMS.filter((item) => item.href !== "/");
 
-/** Transparent top bar: name on the left, page links + Contact on the right (desktop). Mobile uses the hamburger menu. */
+/** Sticky top bar (transparent, frosted once scrolled): name on the left, page links + Contact on the right (desktop). Mobile uses the hamburger menu. */
 export function SiteHeader() {
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled ? " scrolled" : ""}`}>
       <Link href="/" className="site-header-brand" aria-label="Rahul O. — home">
         Rahul O.
       </Link>
