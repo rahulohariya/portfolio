@@ -24,16 +24,18 @@ function DraggableNote({ children }: { children: ReactNode }) {
     if (!el) return;
     el.setPointerCapture(e.pointerId);
 
-    const bounds = el.closest(".hero")?.getBoundingClientRect();
     const elRect = el.getBoundingClientRect();
     const margin = 4;
-    let minX = -Infinity, maxX = Infinity, minY = -Infinity, maxY = Infinity;
-    if (bounds) {
-      minX = pos.x + (bounds.left + margin - elRect.left);
-      maxX = pos.x + (bounds.right - margin - elRect.right);
-      minY = pos.y + (bounds.top + margin - elRect.top);
-      maxY = pos.y + (bounds.bottom - margin - elRect.bottom);
-    }
+    const bounds = {
+      left: 0,
+      top: 0,
+      right: window.innerWidth,
+      bottom: window.innerHeight,
+    };
+    const minX = pos.x + (bounds.left + margin - elRect.left);
+    const maxX = pos.x + (bounds.right - margin - elRect.right);
+    const minY = pos.y + (bounds.top + margin - elRect.top);
+    const maxY = pos.y + (bounds.bottom - margin - elRect.bottom);
 
     drag.current = { startX: e.clientX, startY: e.clientY, baseX: pos.x, baseY: pos.y, minX, maxX, minY, maxY };
     setDragging(true);

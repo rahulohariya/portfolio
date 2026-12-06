@@ -100,7 +100,6 @@ input:focus, textarea:focus { outline: none; border-color: var(--ink); }
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center;
   padding: 80px 40px 40px;
-  overflow: hidden;
 }
 .hero h1 {
   font-family: var(--font-head); font-weight: 700;
