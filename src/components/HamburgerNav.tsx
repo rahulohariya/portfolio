@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { WHATSAPP_URL } from "@/lib/site";
+import { EMAIL } from "@/lib/site";
 import { AboutIcon, BlogIcon, HomeIcon, MailIcon, ProjectsIcon, ServicesIcon } from "./NavIcons";
 import { NAV_ITEMS, isActive, type NavIconName } from "./nav-items";
 
@@ -62,13 +62,7 @@ export function HamburgerNav() {
             </Link>
           );
         })}
-        <a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="menu-row"
-          onClick={() => setOpen(false)}
-        >
+        <a href={`mailto:${EMAIL}`} className="menu-row" onClick={() => setOpen(false)}>
           <span className="menu-label">Contact</span>
           <span className="menu-icon">
             <MailIcon size={24} />

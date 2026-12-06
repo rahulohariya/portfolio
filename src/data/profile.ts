@@ -24,12 +24,6 @@ export const socialLinks: SocialLink[] = [
     "href": "mailto:hi@rahulohariya.com",
     "external": false,
     "icon": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\"><rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"></rect><path d=\"M4 6.5l8 6.5 8-6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
-  },
-  {
-    "label": "WhatsApp",
-    "href": "https://wa.me/+916261559267",
-    "external": true,
-    "icon": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\"><path d=\"M12 2.5c5.2 0 9.5 4.2 9.5 9.5 0 5.2-4.2 9.5-9.5 9.5-1.6 0-3.2-.4-4.5-1.2L2.5 21.5l1.2-4.9C3 15.2 2.5 13.6 2.5 12 2.5 6.8 6.8 2.5 12 2.5Z\" fill=\"currentColor\"></path><path d=\"M8.7 7.6c-.3-.6-.5-.6-.8-.6h-.6c-.3 0-.7.1-1 .5-.4.4-1.3 1.2-1.3 3s1.4 3.4 1.6 3.7c.2.3 2.8 4.2 6.8 5.7 3.3 1.3 4-.1 4.7-.7.7-.6.7-1.2.5-1.4-.2-.3-2.4-1.4-2.7-1.5-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-2-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.5.5-.7.2-.2.2-.4.3-.6.1-.2 0-.5-.1-.7-.1-.2-.9-2.3-1.1-2.7Z\" fill=\"#fbfbf8\"></path></svg>"
   }
 ];
 

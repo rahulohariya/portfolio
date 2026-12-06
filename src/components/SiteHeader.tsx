@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { WHATSAPP_URL } from "@/lib/site";
+import { EMAIL } from "@/lib/site";
 import { MagneticLink } from "./MagneticLink";
 import { NAV_ITEMS, isActive } from "./nav-items";
 
@@ -34,12 +34,7 @@ export function SiteHeader() {
             </Link>
           );
         })}
-        <MagneticLink
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="site-header-cta magnetic"
-        >
+        <MagneticLink href={`mailto:${EMAIL}`} className="site-header-cta magnetic">
           Contact
         </MagneticLink>
       </nav>
