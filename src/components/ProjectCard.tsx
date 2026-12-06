@@ -20,8 +20,8 @@ const hasFinePointer = () => window.matchMedia("(pointer: fine)").matches;
 
 export function ProjectCard({ project, variant, index, total, tilt = 0 }: Props) {
   const full = variant === "full";
-  const ref = useRef<HTMLAnchorElement | null>(null);
-  const setRef = useCallback((el: HTMLAnchorElement | null) => {
+  const ref = useRef<HTMLElement | null>(null);
+  const setRef = useCallback((el: HTMLElement | null) => {
     ref.current = el;
   }, []);
 
@@ -60,7 +60,7 @@ export function ProjectCard({ project, variant, index, total, tilt = 0 }: Props)
   // 3D tilt following the cursor (desktop only)
   useEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion() || !hasFinePointer()) return;
+    if (!el || project.disableLink || prefersReducedMotion() || !hasFinePointer()) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const onMove = (e: MouseEvent) => {
       const r = el.getBoundingClientRect();
@@ -93,7 +93,7 @@ export function ProjectCard({ project, variant, index, total, tilt = 0 }: Props)
     "--z": index + 1,
   } as CSSProperties;
 
-  const className = `project-card${full ? " project-card--full" : ""} hd-border`;
+  const className = `project-card${full ? " project-card--full" : ""}${project.disableLink ? " project-card--static" : ""} hd-border`;
   const Title = full ? "h2" : "h3";
   const hasCaseStudy = Boolean(project.caseStudy);
   const caseStudyHref = `/projects/${project.id}`;
@@ -124,7 +124,7 @@ export function ProjectCard({ project, variant, index, total, tilt = 0 }: Props)
               <span key={t}>{t}</span>
             ))}
           </div>
-          {hasCaseStudy ? (
+          {project.disableLink ? null : hasCaseStudy ? (
             <span className="view-case-study">View case study →</span>
           ) : (
             <span className="visit-live">Visit live site ↗</span>
@@ -133,6 +133,17 @@ export function ProjectCard({ project, variant, index, total, tilt = 0 }: Props)
       )}
     </div>
   );
+
+  // Not linked anywhere yet (e.g. the live site no longer reflects this work): show the
+  // tile, but it's not clickable.
+  if (project.disableLink) {
+    return (
+      <div id={project.id} ref={setRef as (el: HTMLDivElement | null) => void} className={className} style={style}>
+        {image}
+        {text}
+      </div>
+    );
+  }
 
   // With a case study, the whole tile (home and /projects) links to it; the live site is
   // one click further, from the case study page itself. Without one, it behaves as before.

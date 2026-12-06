@@ -32,6 +32,8 @@ export type Project = {
    * instead of straight to the live site. Omit for a project that shouldn't have one yet.
    */
   caseStudy?: CaseStudy;
+  /** True = the tile shows but doesn't link anywhere (no case study, no live site) */
+  disableLink?: boolean;
 };
 
 // Order here = order on the site. Add new projects at the top.
@@ -93,8 +95,9 @@ export const projects: Project[] = [
     tools: ["Figma", "Webflow"],
     url: "https://www.crappypresentations.com/",
     featured: true,
-    // No caseStudy: the client has since rebranded and redesigned the live site,
-    // so it no longer reflects this work. Revisit once that settles.
+    // No caseStudy, and the tile links nowhere for now: the client has since rebranded and
+    // redesigned the live site, so neither a case study nor the live link reflects this work.
+    disableLink: true,
   },
   {
     id: "house-of-calisthenics",

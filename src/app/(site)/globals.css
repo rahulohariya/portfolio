@@ -360,6 +360,8 @@ input:focus, textarea:focus { outline: none; border-color: var(--ink); }
 .project-tools span:hover { background: var(--ink); color: var(--bg); }
 .visit-live { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-body); font-size: 13px; font-weight: 700; color: var(--ink); }
 .view-case-study { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-body); font-size: 13px; font-weight: 700; color: var(--ink); }
+/* a tile that isn't linked anywhere yet (see Project.disableLink) */
+.project-card--static { cursor: default; }
 
 /* ============ Case study page ============ */
 .case-hero { max-width: 900px; margin: 0 auto; padding: 36px 40px 0; }
