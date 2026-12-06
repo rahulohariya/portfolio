@@ -1,4 +1,5 @@
 import { AboutBlock } from "@/components/AboutBlock";
+import { HeroNotes } from "@/components/HeroNotes";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServicesSection } from "@/components/ServicesSection";
@@ -43,18 +44,7 @@ export default function Home() {
           Websites, tools, automations, SEO. Whatever your business is missing, I'll work out how to build it.
         </p>
 
-        <div className="hero-notes">
-          <div className="hero-note" style={{ ["--r" as string]: "-7deg", background: "#b7f2b0" }}>
-            <span>
-              Available
-              <br />
-              for hire
-            </span>
-          </div>
-          <div className="hero-note hero-note-wave">
-            <span>👋</span>
-          </div>
-        </div>
+        <HeroNotes />
       </section>
 
       <ServicesSection />
