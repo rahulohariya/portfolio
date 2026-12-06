@@ -95,6 +95,8 @@ export function ProjectCard({ project, variant, index, total, tilt = 0 }: Props)
 
   const className = `project-card${full ? " project-card--full" : ""} hd-border`;
   const Title = full ? "h2" : "h3";
+  const hasCaseStudy = Boolean(project.caseStudy);
+  const caseStudyHref = `/projects/${project.id}`;
   const image = (
     <div className="project-img">
       <Image
@@ -122,11 +124,26 @@ export function ProjectCard({ project, variant, index, total, tilt = 0 }: Props)
               <span key={t}>{t}</span>
             ))}
           </div>
-          <span className="visit-live">Visit live site ↗</span>
+          {hasCaseStudy ? (
+            <span className="view-case-study">View case study →</span>
+          ) : (
+            <span className="visit-live">Visit live site ↗</span>
+          )}
         </>
       )}
     </div>
   );
+
+  // With a case study, the whole tile (home and /projects) links to it; the live site is
+  // one click further, from the case study page itself. Without one, it behaves as before.
+  if (hasCaseStudy) {
+    return (
+      <Link id={project.id} ref={setRef} href={caseStudyHref} className={className} style={style}>
+        {image}
+        {text}
+      </Link>
+    );
+  }
 
   return full ? (
     <a

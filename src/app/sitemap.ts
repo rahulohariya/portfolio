@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
+import { projects } from "@/data/projects";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -14,5 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "yearly" as const,
     priority: 0.6,
   }));
-  return [...pages, ...posts];
+  const caseStudies = projects
+    .filter((p) => p.caseStudy)
+    .map((p) => ({
+      url: `${SITE_URL}/projects/${p.id}`,
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
+    }));
+  return [...pages, ...posts, ...caseStudies];
 }
