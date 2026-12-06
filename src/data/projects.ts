@@ -39,6 +39,28 @@ export type Project = {
 // Order here = order on the site. Add new projects at the top.
 export const projects: Project[] = [
   {
+    id: "sculp-tattoo-studio",
+    name: "Sculp Tattoo Studio",
+    badge: "NEXT.JS",
+    image: "sculp-tattoo-studio.jpg",
+    desc: "A Next.js site for a long-running Bangalore tattoo studio — gallery, styles, booking and reviews built to convert first-time visitors into consultations.",
+    tools: ["Next.js", "SEO", "Vercel"],
+    url: "https://sculp-tattoo-studios.vercel.app/",
+    caseStudy: {
+      tagline: "A booking-focused site for a decade-old tattoo studio",
+      overview:
+        "Sculp Tattoo Studio has been tattooing in Bangalore since 2013 with a strong local reputation (4.8★, 1,200+ Google reviews) but no site that reflected it. I built a Next.js site organised around the studio's eight tattoo styles, a featured-work gallery, and a clear path to booking a consultation.",
+      approach: [
+        "Built the site in Next.js, structured around Home, About, Gallery, Blogs and Contact",
+        "Laid out all eight styles (freehand, blackwork, minimalism, cover-ups and more) as their own sections, each with a \"Book this style\" call to action",
+        "Put studio trust signals — hours, location, 4.8★ rating, review count — right in the hero",
+        "Set up SEO metadata so the studio shows up for \"tattoo studio Bangalore\" searches",
+      ],
+      result:
+        "Sculp now has a site that matches a decade of reputation and reviews, with every style and featured piece leading back to a booking consultation.",
+    },
+  },
+  {
     id: "abbi-associates",
     name: "ABBI Associates",
     badge: "NEXT.JS",
